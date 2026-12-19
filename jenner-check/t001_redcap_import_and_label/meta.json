@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_redcap_import_and_label",
+  "source_file": "cr02_ScreeningForADRDRese-RECPossiblyEligibleN_SAS_2020-08-03_1013.sas",
+  "source_blob_sha": "e41f631ef525bd8616137c82cdf34722b89b51cc",
+  "source_commit": "57b5f8c9131173267404b9dbaea35b4d39b18e45",
+  "notes": "REDCap CSV import script: formats, input, labels, PROC CONTENTS. Edits: infile points at inline datalines (5 sample rows) instead of the local CSV; csv_file macro variable line replaced by a comment."
+}

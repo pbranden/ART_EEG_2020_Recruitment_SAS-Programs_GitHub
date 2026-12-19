@@ -1,0 +1,158 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Edit the following line to reflect the full path to your CSV file */
+5          /* csv_file is not used: the rows below are inline sample data */
+6
+7          proc format;
+8          	value $redcap_repeat_instrument_ telephone_log='Telephone Log';
+9          	value funnel_run_number_ 1='ARCHIVED_M2_1.0 Sleep Lab Epic Query Export_UP' 2='ARCHIVED_M2_1.1 Sleep Lab Epic Query Export_UP'
+10         		3='ARCHIVED_M2_2.0 Sleep Lab Patient Form Referral_UP' 6='ARCHIVED_M2_2.1 Sleep Lab Intake Form_UP'
+11         		11='ARCHIVED_M2_2.2_Sleep_Lab_Expedited_PreClinic_CPAP_UP' 12='ARCHIVED_M2_2.3_Sleep_Lab_Expedited_PreClinic_CPAP_UP Age >=60'
+12         		16='ARCHIVED_M2_2.4_EPIC_Intake_UP' 17='ARCHIVED_M2_2.5_EPIC_Intake_UP Age >= 60'
+13         		4='ARCHIVED_M2_3.0 Sleep Clinic Provider Direct Referral_UP' 13='M2_1.2 Sleep Lab Epic Query Export_UP Age >=60'
+14         		10='M2_1.3_Sleep_Lab_Query_Export_55-60_UP' 14='M2_1.4_Home_Sleep_Studies_UP'
+15         		25='M2_11.1 Community Flyers_UP' 18='M2_2.6_PennChart_55-60_UP'
+16         		19='M2_2.7_PennChart_gt60_UP' 20='M2_2.8_JU_Sleep_clinic'
+17         		29='M2_24.1 Brochures_UP' 28='M2_24.2_Cardiology Clinic_UP'
+18         		5='M2_4.0 Sleep Clinic Pre-identified Referral_UP' 15='M2_40.1_PennSeek_UP'
+19         		21='M2_50.1_MPeer2Peer_UP' 26='M2_50.2_Healthy Patterns Referrals_UP'
+20         		27='M2_50.3_Music, Sleep and Dementia Referrals_UP' 24='M2_7.0_CPAP nonadherent_UP'
+21         		22='M2_UP_6.0_ Clinical_PSG_Active File Recruitment' 23='UP_21.0_Geriatric Information Sheet 2 page_UP'
+22         		30='M2_9.0 Sleep Lab 2-page Information Sheet_UP' 31='M2_UP_14.1 Facebook'
+23         		32='M2_UP_14.2 Google Ad';
+24         	value p_intake_elig_det_ 1='Intake Eligible (high priority)' 2='Intake Eligible (medium priority)'
+25         		3='Intake Eligible (low priority)' 4='Ineligible'
+26         		5='Pending  (PSG Pending)';
+27         	value m2_screen_next_step_person_ 0='n/a' 1='Research coordinator'
+28         		2='Site PI' 3='Project Manager'
+29         		4='Other site co-investigator';
+30         	value cognition_survey_ 1='Yes' 0='No';
+31         	value cognition_survey2_ 1='Yes' 0='No';
+32
+33         	run;
+NOTE: Format $REDCAP_REPEAT_INSTRUMENT_ has been output.
+NOTE: Format FUNNEL_RUN_NUMBER_ has been output.
+NOTE: Format P_INTAKE_ELIG_DET_ has been output.
+NOTE: Format M2_SCREEN_NEXT_STEP_PERSON_ has been output.
+NOTE: Format COGNITION_SURVEY_ has been output.
+NOTE: Format COGNITION_SURVEY2_ has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+34
+35         data work.redcap; %let _EFIERR_ = 0;
+36         infile datalines delimiter = ',' MISSOVER DSD lrecl=32767 firstobs=1 ;
+37
+38         	informat dyad_id $500. ;
+39         	informat redcap_repeat_instrument $500. ;
+40         	informat redcap_repeat_instance best32. ;
+41         	informat funnel_run_number best32. ;
+42         	informat date_last_updated yymmdd10. ;
+43         	informat p_intake_elig_det best32. ;
+44         	informat m2_staff_next_step_date yymmdd10. ;
+45         	informat m2_screen_next_step_person best32. ;
+46         	informat p_intake_ahi best32. ;
+47         	informat psg_date yymmdd10. ;
+48         	informat return_clinic_date yymmdd10. ;
+49         	informat return_clinic_time time5. ;
+50         	informat cognition_survey best32. ;
+51         	informat cognition_survey2 best32. ;
+52         	informat pat_letter_date yymmdd10. ;
+53
+54         	format dyad_id $500. ;
+55         	format redcap_repeat_instrument $redcap_repeat_instrument_. ;
+56         	format redcap_repeat_instance best12. ;
+57         	format funnel_run_number best12. ;
+58         	format date_last_updated yymmdd10. ;
+59         	format p_intake_elig_det best12. ;
+60         	format m2_staff_next_step_date yymmdd10. ;
+61         	format m2_screen_next_step_person best12. ;
+62         	format p_intake_ahi best12. ;
+63         	format psg_date yymmdd10. ;
+64         	format return_clinic_date yymmdd10. ;
+65         	format return_clinic_time time5. ;
+66         	format cognition_survey best12. ;
+67         	format cognition_survey2 best12. ;
+68         	format pat_letter_date yymmdd10. ;
+69
+70         input
+71         	dyad_id $
+72         	redcap_repeat_instrument $
+73         	redcap_repeat_instance
+74         	funnel_run_number
+75         	date_last_updated
+76         	p_intake_elig_det
+77         	m2_staff_next_step_date
+78         	m2_screen_next_step_person
+79         	p_intake_ahi
+80         	psg_date
+81         	return_clinic_date
+82         	return_clinic_time
+83         	cognition_survey
+84         	cognition_survey2
+85         	pat_letter_date
+86         ;
+87         if _ERROR_ then call symput('_EFIERR_',"1");
+88         datalines;
+94         ;
+95         run;
+
+NOTE: The data set WORK.REDCAP has 5 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+96
+97         proc contents;run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+98
+99         data redcap;
+100        	set redcap;
+101        	label dyad_id='Dyad ID';
+102        	label redcap_repeat_instrument='Repeat Instrument';
+103        	label redcap_repeat_instance='Repeat Instance';
+104        	label funnel_run_number='Funnel Run Number (Key variable)';
+105        	label date_last_updated='Date Last Updated (Key variable)';
+106        	label p_intake_elig_det='Intake Eligibility Determination (Key variable)';
+107        	label m2_staff_next_step_date='Next Step Date (Key Variable)';
+108        	label m2_screen_next_step_person='Next Step Person';
+109        	label p_intake_ahi='Baseline Patient AHI (Key variable)';
+110        	label psg_date='PSG Date (Key variable)';
+111        	label return_clinic_date='Return Clinic Appointment Date';
+112        	label return_clinic_time='Return Clinic Appointment Time';
+113        	label cognition_survey='Does someone help you keep track of your appointments or medications? (Key variable)';
+114        	label cognition_survey2='Do you have, or has someone told you you have problems with thinking and/or memory? (Key variable)';
+115        	label pat_letter_date='Date Patient Letter Sent (Key variable)';
+116        	format redcap_repeat_instrument redcap_repeat_instrument_.;
+117        	format funnel_run_number funnel_run_number_.;
+118        	format p_intake_elig_det p_intake_elig_det_.;
+119        	format m2_screen_next_step_person m2_screen_next_step_person_.;
+120        	format cognition_survey cognition_survey_.;
+121        	format cognition_survey2 cognition_survey2_.;
+122        run;
+
+NOTE: There were 5 observations read from the data set WORK.REDCAP.
+NOTE: The data set WORK.REDCAP has 5 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+123
+124        proc contents data=redcap;
+125
+126        run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

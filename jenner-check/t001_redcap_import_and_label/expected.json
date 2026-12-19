@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-19T12:36:08.591687Z",
+  "_captured_run_id": "r_0cfa2397f5684a0a84ef23896f4fe9c2",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.REDCAP has 5 observations and 15 variables.",
+    "NOTE: Format FUNNEL_RUN_NUMBER_ has been output.",
+    "NOTE: PROCEDURE CONTENTS used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

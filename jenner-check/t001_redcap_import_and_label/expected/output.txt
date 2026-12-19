@@ -1,0 +1,106 @@
+                                                   The Jenner System             12:35 Saturday, December 19, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        WORK.REDCAP            Observations          5
+                         Member Type          DATA                   Variables             15
+                         Engine               PARQUET                Indexes               0
+                         Created              12/19/2026 12:35:55    Observation Length    1104
+                         Last Modified        12/19/2026 12:35:55    Deleted Observations  0
+                         Protection                                  Compressed            NO
+                         Data Set Type                               Sorted                NO
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Data Set Page Size  65536
+Max Obs per Page    59
+Filename            /tmp/work/r_0cfa2397f5684a0a84ef23896f4fe9c2/work/277e5135-5cfc-4910-a3ae-be5e4cb0e757/redcap.parque
+                    t
+Release Created     1.5.144
+Host Created        LINUX
+Inode Number        16548024
+Access Permission   rw-r--r--
+File Size (bytes)   12038
+
+
+                                      Alphabetic List of Variables and Attributes
+
+               #    Variable                      Type    Len    Format                         Informat
+
+              13    cognition_survey              Num       8    BEST12.                        BEST32.
+              14    cognition_survey2             Num       8    BEST12.                        BEST32.
+               5    date_last_updated             Num       8    YYMMDD10.                      YYMMDD10.
+               1    dyad_id                       Char    500    $500.                          $500.
+               4    funnel_run_number             Num       8    BEST12.                        BEST32.
+               8    m2_screen_next_step_person    Num       8    BEST12.                        BEST32.
+               7    m2_staff_next_step_date       Num       8    YYMMDD10.                      YYMMDD10.
+              15    pat_letter_date               Num       8    YYMMDD10.                      YYMMDD10.
+              10    psg_date                      Num       8    YYMMDD10.                      YYMMDD10.
+               9    p_intake_ahi                  Num       8    BEST12.                        BEST32.
+               6    p_intake_elig_det             Num       8    BEST12.                        BEST32.
+               3    redcap_repeat_instance        Num       8    BEST12.                        BEST32.
+               2    redcap_repeat_instrument      Char    500    $REDCAP_REPEAT_INSTRUMENT_.    $500.
+              11    return_clinic_date            Num       8    YYMMDD10.                      YYMMDD10.
+              12    return_clinic_time            Num       8    TIME5.                         TIME5.
+
+                                                   The Jenner System             12:35 Saturday, December 19, 2026     2
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        WORK.REDCAP            Observations          5
+                         Member Type          DATA                   Variables             15
+                         Engine               PARQUET                Indexes               0
+                         Created              12/19/2026 12:35:55    Observation Length    1104
+                         Last Modified        12/19/2026 12:35:55    Deleted Observations  0
+                         Protection                                  Compressed            NO
+                         Data Set Type                               Sorted                NO
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Data Set Page Size  65536
+Max Obs per Page    59
+Filename            /tmp/work/r_0cfa2397f5684a0a84ef23896f4fe9c2/work/277e5135-5cfc-4910-a3ae-be5e4cb0e757/redcap.parque
+                    t
+Release Created     1.5.144
+Host Created        LINUX
+Inode Number        16548029
+Access Permission   rw-r--r--
+File Size (bytes)   13480
+
+
+                                       Alphabetic List of Variables and Attributes
+
+ #   Variable                     Type   Len   Format                         Informat    Label
+
+13   cognition_survey             Num      8   COGNITION_SURVEY_.             BEST32.     Does someone help you keep
+                                                                                          track of your appointments or
+                                                                                          medications? (Key variable)
+14   cognition_survey2            Num      8   COGNITION_SURVEY2_.            BEST32.     Do you have, or has someone
+                                                                                          told you you have problems
+                                                                                          with thinking and/or memory?
+                                                                                          (Key variable)
+ 5   date_last_updated            Num      8   YYMMDD10.                      YYMMDD10.   Date Last Updated (Key
+                                                                                          variable)
+ 1   dyad_id                      Char   500   $500.                          $500.       Dyad ID
+ 4   funnel_run_number            Num      8   FUNNEL_RUN_NUMBER_.            BEST32.     Funnel Run Number (Key
+                                                                                          variable)
+ 8   m2_screen_next_step_person   Num      8   M2_SCREEN_NEXT_STEP_PERSON_.   BEST32.     Next Step Person
+ 7   m2_staff_next_step_date      Num      8   YYMMDD10.                      YYMMDD10.   Next Step Date (Key Variable)
+15   pat_letter_date              Num      8   YYMMDD10.                      YYMMDD10.   Date Patient Letter Sent (Key
+                                                                                          variable)
+10   psg_date                     Num      8   YYMMDD10.                      YYMMDD10.   PSG Date (Key variable)
+ 9   p_intake_ahi                 Num      8   BEST12.                        BEST32.     Baseline Patient AHI (Key
+                                                                                          variable)
+ 6   p_intake_elig_det            Num      8   P_INTAKE_ELIG_DET_.            BEST32.     Intake Eligibility
+                                                                                          Determination (Key variable)
+ 3   redcap_repeat_instance       Num      8   BEST12.                        BEST32.     Repeat Instance
+ 2   redcap_repeat_instrument     Char   500   $REDCAP_REPEAT_INSTRUMENT_.    $500.       Repeat Instrument
+11   return_clinic_date           Num      8   YYMMDD10.                      YYMMDD10.   Return Clinic Appointment Date
+12   return_clinic_time           Num      8   TIME5.                         TIME5.      Return Clinic Appointment Time
+
